@@ -23,3 +23,5 @@ app.config['DISK_TOKEN'] = os.getenv('DISK_TOKEN', DEFAULT_DISK_TOKEN)
 
 db = SQLAlchemy(app)
 migrate = Migrate(app, db)
+
+from yacut import models  # noqa: E402,F401
