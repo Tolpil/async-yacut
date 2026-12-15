@@ -1,0 +1,17 @@
+{% extends 'base.html' %}
+
+{% block title %}Страница не найдена{% endblock %}
+
+{% block content %}
+<section class="container my-5 px-4">
+  <h1 class="text-center">Ошибка 404</h1>
+  <p class="text-center my-4">
+    Запрашиваемая страница не найдена.
+  </p>
+  <p class="text-center">
+    <a href="{{ url_for('index_view') }}" class="regular-link">
+      Вернуться на главную
+    </a>
+  </p>
+</section>
+{% endblock %}
