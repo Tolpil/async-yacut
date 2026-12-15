@@ -25,3 +25,4 @@ db = SQLAlchemy(app)
 migrate = Migrate(app, db)
 
 from yacut import models  # noqa: E402,F401
+from yacut import views  # noqa: E402,F401
