@@ -1,6 +1,7 @@
 """View-функции пользовательского интерфейса YaCut."""
 
 import asyncio
+from http import HTTPStatus
 
 from flask import abort, redirect, render_template
 
@@ -49,7 +50,7 @@ def files_view():
 @app.route('/<string:short>', methods=['GET'])
 def redirect_view(short):
     """Перенаправляет по короткой ссылке на оригинальный адрес."""
-    url_map = URLMap.query.filter_by(short=short).first()
+    url_map = URLMap.get_by_short(short)
     if url_map is None:
-        abort(404)
+        abort(HTTPStatus.NOT_FOUND)
     return redirect(url_map.original)

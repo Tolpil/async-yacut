@@ -25,8 +25,8 @@ YaCut — сервис, который ассоциирует длинную п�
 1. Клонировать репозиторий и перейти в него:
 
    ```
-   git clone <адрес репозитория>
-   cd yacut
+   git clone https://github.com/Tolpil/async-yacut.git
+   cd async-yacut
    ```
 
 2. Создать и активировать виртуальное окружение.
@@ -114,3 +114,8 @@ flake8
 
 Инструкция по импорту и запуску коллекции — в
 [`postman_collection/README.md`](postman_collection/README.md:1).
+
+## Автор
+
+- **Ivan Aleks** — репозиторий проекта:
+  [https://github.com/Tolpil/async-yacut](https://github.com/Tolpil/async-yacut).

@@ -6,8 +6,10 @@ from wtforms import StringField, SubmitField
 from wtforms.validators import (DataRequired, Length, Optional, Regexp, URL,
                                 ValidationError)
 
-from yacut.constants import (ALLOWED_CHARS, MAX_CUSTOM_ID_LENGTH,
-                             RESERVED_SHORT_ID)
+from yacut.constants import (CUSTOM_ID_REGEX, FIELD_REQUIRED_MESSAGE,
+                             FILE_REQUIRED_MESSAGE, INVALID_SHORT_ID_MESSAGE,
+                             INVALID_URL_MESSAGE, MAX_CUSTOM_ID_LENGTH,
+                             RESERVED_SHORT_ID, SHORT_ID_EXISTS_MESSAGE)
 from yacut.models import URLMap
 
 
@@ -17,8 +19,8 @@ class URLForm(FlaskForm):
     original_link = StringField(
         'Длинная ссылка',
         validators=[
-            DataRequired(message='Обязательное поле.'),
-            URL(message='Некорректная ссылка.'),
+            DataRequired(message=FIELD_REQUIRED_MESSAGE),
+            URL(message=INVALID_URL_MESSAGE),
         ],
     )
     custom_id = StringField(
@@ -27,11 +29,11 @@ class URLForm(FlaskForm):
             Optional(),
             Length(
                 max=MAX_CUSTOM_ID_LENGTH,
-                message='Указано недопустимое имя для короткой ссылки',
+                message=INVALID_SHORT_ID_MESSAGE,
             ),
             Regexp(
-                rf'^[{ALLOWED_CHARS}]+$',
-                message='Указано недопустимое имя для короткой ссылки',
+                CUSTOM_ID_REGEX,
+                message=INVALID_SHORT_ID_MESSAGE,
             ),
         ],
     )
@@ -43,9 +45,7 @@ class URLForm(FlaskForm):
             field.data == RESERVED_SHORT_ID
             or URLMap.is_short_id_taken(field.data)
         ):
-            raise ValidationError(
-                'Предложенный вариант короткой ссылки уже существует.'
-            )
+            raise ValidationError(SHORT_ID_EXISTS_MESSAGE)
 
 
 class FilesForm(FlaskForm):
@@ -53,6 +53,6 @@ class FilesForm(FlaskForm):
 
     files = MultipleFileField(
         'Выберите файлы',
-        validators=[FileRequired(message='Выберите хотя бы один файл.')],
+        validators=[FileRequired(message=FILE_REQUIRED_MESSAGE)],
     )
     submit = SubmitField('Загрузить')
